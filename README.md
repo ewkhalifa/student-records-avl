@@ -1,6 +1,14 @@
-# Student records · ICS 202
+# Student records with AVL trees · ICS 202
 
-A Java console application uses a hash map for ID lookup and AVL trees to keep matches ordered when several students share a surname or academic level.
+A Java console application for looking up students by ID, surname or academic level. A single student can appear in several searches, so the application stores each record once and uses secondary indexes to find it.
+
+## How a lookup works
+
+- **ID** goes directly to the student record in a hash map.
+- **Surname or academic level** selects an AVL tree containing the matching IDs. An in-order traversal returns them in sorted order.
+- **Add and delete** operations update the primary store and both secondary indexes.
+
+For example, two students can share the same surname. Deleting one ID should still leave the other student available in surname and academic-level searches. See [StudentRecords.java](StudentRecords.java) for the balancing and indexing logic.
 
 ## Run
 
